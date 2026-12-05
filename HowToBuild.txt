@@ -4,8 +4,8 @@ Building TeXnicCenter
 
 The following tools and libraries are required to successfully build
 TeXnicCenter and all of its components:
-  * Visual C++ 2022 with MFC libraries
-  * Microsoft HTML Help Workshop
+  * Visual Studio 2026 with the v145 C++ toolset, MFC libraries and a Windows SDK
+  * Microsoft HTML Help Workshop (hhc.exe on PATH)
   * Git
 
 To generate the setup you will need:
@@ -14,10 +14,17 @@ To generate the setup you will need:
 
 2 Build Process
   
-  1. Open the TeXnicCenter solution TeXnicCenter.sln in Visual C++.
-  2. Choose either 'Debug' or the 'Release' solution configuration.
-  3. Build the complete solution.
-     The result can be found in the newly created 'Output' folder.
+  1. Run 'git submodule update --init --recursive'.
+  2. Open the TeXnicCenter solution TeXnicCenter.sln in Visual C++.
+  3. Choose either 'Debug' or 'Release' and the desired platform.
+  4. Build the complete solution.
+     The result is under Output/Product/<platform>/<configuration>.
+
+3 GitHub Actions
+
+A push to the bin branch runs the Windows build. Download the
+TeXnicCenter-Windows-x64 artifact from the completed run, extract the
+whole archive, and launch TeXnicCenter.exe from the extracted directory.
 
 
 Visit the TeXnicCenter-Homepage

@@ -177,6 +177,7 @@ BOOL CDdeCommand::SendCommandHelper(LPCTSTR lpszServer,LPCTSTR lpszCommand,LPCTS
 			throw FALSE;
 
 		_tcsncpy(szCommand,lpszCommand,nLen);
+		szCommand[nLen] = _T('\0');
 
 		// send command
 		if (!DdeClientTransaction(reinterpret_cast<BYTE*>(szCommand),
@@ -196,7 +197,7 @@ BOOL CDdeCommand::SendCommandHelper(LPCTSTR lpszServer,LPCTSTR lpszCommand,LPCTS
 		DdeDisconnect(hConversation);
 		DdeFreeStringHandle(dwId,hszServerName);
 		DdeFreeStringHandle(dwId,hszTopic);
-		//DdeUninitialize(dwId);
+		DdeUninitialize(dwId);
 	}
 	catch (...)
 	{
